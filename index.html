@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <title>ROBOT X | 3D Simulation Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><div class="brand-name">ROBOT<span>X</span></div><div class="brand-sub">3D SIMULATION LAB</div></div>
+      </div>
+      <div class="top-status"><span class="live-dot"></span> SYSTEM ONLINE <span class="divider-v"></span> COMPUTER GRAPHICS PROJECT</div>
+      <button class="icon-btn" id="helpBtn" title="Project information">?</button>
+    </header>
+
+    <main class="main-grid">
+      <section class="viewport-panel">
+        <div class="viewport-head">
+          <div><div class="eyebrow">LIVE 3D ENVIRONMENT</div><h1>Humanoid <span>Robot</span></h1></div>
+          <div class="view-tools">
+            <button class="tool-btn active" id="frontView">FRONT</button>
+            <button class="tool-btn" id="sideView">SIDE</button>
+            <button class="tool-btn" id="resetCamera">CAMERA RESET</button>
+          </div>
+        </div>
+        <div id="stage">
+          <div class="stage-grid"></div>
+          <div class="corner-label top-left">UNIT 01 <span>/</span> ROBOT-X</div>
+          <div class="corner-label top-right">PERSPECTIVE VIEW</div>
+          <div class="corner-label bottom-left">X <b>●</b> Y <b>●</b> Z <b>●</b></div>
+          <div class="corner-label bottom-right">DRAG TO ORBIT · SCROLL TO ZOOM</div>
+          <div id="loading"><div class="loader"></div><span>INITIALIZING 3D ENGINE</span></div>
+        </div>
+        <div class="viewport-footer">
+          <div class="readout"><span class="readout-label">MOTION</span><strong id="motionState">IDLE</strong></div>
+          <div class="readout"><span class="readout-label">ANIMATION</span><strong id="animState">STOPPED</strong></div>
+          <div class="readout"><span class="readout-label">RENDERER</span><strong>WEBGL / THREE.JS</strong></div>
+          <div class="readout"><span class="readout-label">FPS</span><strong id="fps">—</strong></div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="panel-title"><div><div class="eyebrow">INTERACTIVE INTERFACE</div><h2>Control <span>Deck</span></h2></div><div class="connection"><i></i> CONNECTED</div></div>
+
+        <section class="control-section">
+          <div class="section-heading"><span class="section-index">01</span><h3>ANIMATION</h3><span class="section-line"></span></div>
+          <div class="motion-buttons">
+            <button class="motion-btn walk" id="walkBtn"><span>▶</span> WALK</button>
+            <button class="motion-btn stop" id="stopBtn"><span>■</span> STOP</button>
+            <button class="motion-btn reset" id="resetBtn"><span>↺</span> RESET</button>
+          </div>
+          <div class="speed-row"><label for="speed">WALK SPEED</label><strong id="speedValue">1.0×</strong></div>
+          <input type="range" id="speed" min="0.4" max="2" step="0.1" value="1" />
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading"><span class="section-index">02</span><h3>JOINT CONTROLS</h3><span class="section-line"></span></div>
+          <div class="joint-control"><div class="joint-top"><label>HEAD ROTATION</label><output id="headOut">0°</output></div><input id="head" type="range" min="-55" max="55" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>LEFT ARM</label><output id="leftArmOut">0°</output></div><input id="leftArm" type="range" min="-100" max="100" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>RIGHT ARM</label><output id="rightArmOut">0°</output></div><input id="rightArm" type="range" min="-100" max="100" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>LEFT ELBOW</label><output id="leftElbowOut">0°</output></div><input id="leftElbow" type="range" min="-5" max="125" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>RIGHT ELBOW</label><output id="rightElbowOut">0°</output></div><input id="rightElbow" type="range" min="-5" max="125" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>LEFT LEG</label><output id="leftLegOut">0°</output></div><input id="leftLeg" type="range" min="-55" max="55" value="0" /></div>
+          <div class="joint-control"><div class="joint-top"><label>RIGHT LEG</label><output id="rightLegOut">0°</output></div><input id="rightLeg" type="range" min="-55" max="55" value="0" /></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading"><span class="section-index">03</span><h3>TRANSFORMATIONS</h3><span class="section-line"></span></div>
+          <div class="transform-grid">
+            <div class="transform-control"><label>TRANSLATION X</label><input id="translateX" type="range" min="-2" max="2" step="0.1" value="0"/><output id="translateXOut">0.0</output></div>
+            <div class="transform-control"><label>ROTATION Y</label><input id="rotateY" type="range" min="-180" max="180" value="0"/><output id="rotateYOut">0°</output></div>
+            <div class="transform-control"><label>SCALING</label><input id="scale" type="range" min="0.7" max="1.3" step="0.05" value="1"/><output id="scaleOut">1.00×</output></div>
+          </div>
+        </section>
+        <div class="panel-foot"><span>ROBOT-X CONTROL SYSTEM</span><span>V1.0.0</span></div>
+      </aside>
+    </main>
+
+    <footer class="bottom-bar">
+      <div><span class="footer-led"></span> ALL SYSTEMS NOMINAL</div>
+      <div>BUILT WITH HTML · CSS · JAVASCRIPT · WEBGL</div>
+      <button id="infoLink">ABOUT THIS PROJECT ↗</button>
+    </footer>
+  </div>
+
+  <div class="modal hidden" id="infoModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">×</button>
+      <div class="eyebrow">COMPUTER GRAPHICS</div><h2>3D Robot <span>Simulation</span></h2>
+      <p>An interactive humanoid robot built from 3D geometric primitives. Each body part is attached through a hierarchical joint system, allowing independent rotation and coordinated walking animation.</p>
+      <div class="concept-list">
+        <div><b>TRANSLATION</b><span>Moves the complete robot along the X axis.</span></div>
+        <div><b>ROTATION</b><span>Turns the robot around the Y axis.</span></div>
+        <div><b>SCALING</b><span>Changes the overall size of the robot.</span></div>
+        <div><b>HIERARCHY</b><span>Parent-child pivots control shoulders, elbows, hips and knees.</span></div>
+        <div><b>ANIMATION</b><span>Time-based sine motion creates a continuous walk cycle.</span></div>
+      </div>
+      <p class="modal-note">A cube is rendered as a mesh made of triangular faces. Three.js uses WebGL and transformation matrices internally to position, rotate and scale these objects.</p>
+    </div>
+  </div>
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
